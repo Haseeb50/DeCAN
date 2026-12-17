@@ -1,0 +1,18 @@
+base: default.yaml
+experiment: ablation
+
+runs:
+  - datasets: [wesad]
+    methods:
+      - decan_alpha0
+      - decan_local_alpha
+      - decan_oracle_avg
+      - decan_no_tracking
+      - decan_no_second_moment
+      - decan_dense
+      - decan_heterofl
+      - decan_fjord
+    seeds: [0, 1, 2]
+  - datasets: [kuhar, pamap2]
+    methods: [decan_alpha0]
+    seeds: [0, 1, 2]

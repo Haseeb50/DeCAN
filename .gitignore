@@ -1,0 +1,11 @@
+/data/
+/results/
+/figures/
+checkpoints/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+.venv/
+*.pt
+*.pth

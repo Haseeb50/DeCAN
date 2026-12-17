@@ -1,0 +1,83 @@
+experiment: default
+
+paths:
+  data: data
+  results: results
+
+datasets:
+  kuhar:
+    modalities: [acc, gyro]
+    window: 300
+    stride: 150
+    split_by: recording
+    exclude_subjects: [1101]
+    lr0: 0.1
+  wesad:
+    modalities: [chest, wrist]
+    window: 960
+    stride: 160
+    split_by: time
+    lr0: 0.05
+  pamap2:
+    modalities: [hand, chest, ankle]
+    window: 256
+    stride: 128
+    split_by: time
+    lr0: 0.1
+
+split:
+  train: 0.7
+  val: 0.1
+  test: 0.2
+
+network:
+  num_nodes: 20
+  topology: random4
+  degree: 4
+  eta: 0.5
+  partition_seed: 0
+  topology_seed: 0
+  min_train_per_node: 30
+
+budgets:
+  tiers: [1.0, 0.5, 0.25]
+  rho: 0.3
+
+model:
+  channels: [32, 64, 128, 128]
+  kernels: [7, 5, 5, 3]
+  embedding_dim: 128
+  head_hidden: 128
+  dropout: 0.2
+  ladder: [1.0, 0.875, 0.75, 0.625, 0.5, 0.375, 0.25]
+
+train:
+  rounds: 100
+  local_epochs: 3
+  batch_size: 64
+  momentum: 0.9
+  weight_decay: 5.0e-4
+  lr_min_ratio: 0.01
+  grad_clip: 5.0
+  modality_dropout: 0.3
+  bn_recalibration_samples: 512
+
+eval:
+  q_levels: [0.0]
+  mask_seed: 12345
+
+decan:
+  alpha_grid: [0.0, 0.25, 0.5, 0.75, 1.0]
+  alpha: null
+  alpha_selection: neighbors
+  averaging: tracking
+  moments: both
+  backbone: lightweight
+
+dispfl:
+  initial_prune_rate: 0.5
+
+runs:
+  - datasets: [kuhar, wesad, pamap2]
+    methods: [decan]
+    seeds: [0]

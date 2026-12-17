@@ -1,0 +1,10 @@
+base: default.yaml
+experiment: robustness_num_nodes
+
+runs:
+  - datasets: [kuhar]
+    methods: [decan, decan_no_consensus, heterofl]
+    seeds: [0, 1, 2]
+    settings:
+      - {num_nodes: 50}
+      - {num_nodes: 100}

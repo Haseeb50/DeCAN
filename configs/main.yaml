@@ -1,0 +1,18 @@
+base: default.yaml
+experiment: main
+
+runs:
+  - datasets: [kuhar, wesad, pamap2]
+    methods:
+      - dense
+      - heterofl
+      - fjord
+      - fedrolex
+      - fiarse
+      - dispfl
+      - fedbn
+      - groupnorm
+      - sentryfuse
+      - decan_no_consensus
+      - decan
+    seeds: [0, 1, 2]
